@@ -5,24 +5,25 @@ on:
     branches: [ master ]
 
 env:
-  GOLANG_VERSION: '1.19'
+  GOLANG_VERSION: '1.27'
 
 jobs:
 
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
       - name: Set up Go
-        uses: actions/setup-go@v3
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ env.GOLANG_VERSION }}
+          check-latest: true
 
       - name: Test
         run: make test
 
       - name: Upload codecov
-        uses: codecov/codecov-action@v3.1.0
+        uses: codecov/codecov-action@v6
         with:
-          file: coverage.out
+          files: coverage.out
